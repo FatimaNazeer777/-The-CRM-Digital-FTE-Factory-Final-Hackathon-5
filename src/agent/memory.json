@@ -1,0 +1,1257 @@
+{
+  "conversations": {
+    "conv_email:cross@test.com_20260301215548": {
+      "conversation_id": "conv_email:cross@test.com_20260301215548",
+      "customer_id": "email:cross@test.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "First message via email",
+          "sentiment": "neutral",
+          "topics": [
+            "notifications"
+          ],
+          "timestamp": "2026-03-01T21:55:48.143364"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear Cross User,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: Test\n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-01T21:55:50.239982"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "notifications"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-01T21:55:48.143579",
+      "last_updated": "2026-03-01T21:55:50.249892"
+    },
+    "conv_email:cross@test.com_20260301215550": {
+      "conversation_id": "conv_email:cross@test.com_20260301215550",
+      "customer_id": "email:cross@test.com",
+      "channel": "whatsapp",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Second message via whatsapp",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-01T21:55:50.278330"
+        },
+        {
+          "role": "assistant",
+          "content": "Hi Cross User! Thanks for reaching out. We've received your message and will help you shortly. In the meantime, check help.flowsync.io for quick answers!",
+          "timestamp": "2026-03-01T21:55:52.920897"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-01T21:55:50.278513",
+      "last_updated": "2026-03-01T21:55:52.938322"
+    },
+    "conv_email:test@test.com_20260301215609": {
+      "conversation_id": "conv_email:test@test.com_20260301215609",
+      "customer_id": "email:test@test.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-01T21:56:09.121902"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear Test,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: \n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-01T21:56:11.767784"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-01T21:56:09.122149",
+      "last_updated": "2026-03-01T21:56:11.790630"
+    },
+    "conv_name:anonymous user_20260301215611": {
+      "conversation_id": "conv_name:anonymous user_20260301215611",
+      "customer_id": "name:anonymous user",
+      "channel": "whatsapp",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hello",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-01T21:56:11.853401"
+        },
+        {
+          "role": "assistant",
+          "content": "Hi Anonymous User! Thanks for reaching out. We've received your message and will help you shortly. In the meantime, check help.flowsync.io for quick answers!",
+          "timestamp": "2026-03-01T21:56:14.611446"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-01T21:56:11.853631",
+      "last_updated": "2026-03-01T21:56:14.621126"
+    },
+    "conv_email:test@example.com_20260305212339": {
+      "conversation_id": "conv_email:test@example.com_20260305212339",
+      "customer_id": "email:test@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I cannot reset my password",
+          "sentiment": "neutral",
+          "topics": [
+            "password_reset"
+          ],
+          "timestamp": "2026-03-05T21:23:39.160072"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear Test User,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: Password Reset\n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-05T21:23:43.053028"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "password_reset"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:23:39.160305",
+      "last_updated": "2026-03-05T21:23:43.062269"
+    },
+    "conv_email:sarah.smith@company.com_20260305212541": {
+      "conversation_id": "conv_email:sarah.smith@company.com_20260305212541",
+      "customer_id": "email:sarah.smith@company.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We're interested in upgrading to Enterprise but have questions about volume pricing and SSO integration.",
+          "sentiment": "neutral",
+          "topics": [
+            "billing",
+            "integration"
+          ],
+          "timestamp": "2026-03-05T21:25:41.366083"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear sarah.smith@company.com,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: Billing Question - Enterprise Plan\n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-05T21:25:44.066161"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "billing",
+        "integration"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:25:41.366281",
+      "last_updated": "2026-03-05T21:25:44.077577"
+    },
+    "conv_name:+923151200841_20260305212627": {
+      "conversation_id": "conv_name:+923151200841_20260305212627",
+      "customer_id": "name:+923151200841",
+      "channel": "whatsapp",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi, how do I add team members to my workspace?",
+          "sentiment": "neutral",
+          "topics": [
+            "team_management",
+            "how_to"
+          ],
+          "timestamp": "2026-03-05T21:26:27.023868"
+        },
+        {
+          "role": "assistant",
+          "content": "Hi +923151200841! Thanks for reaching out. We've received your message and will help you shortly. In the meantime, check help.flowsync.io for quick answers!",
+          "timestamp": "2026-03-05T21:26:29.683708"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "team_management",
+        "how_to"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:26:27.024479",
+      "last_updated": "2026-03-05T21:26:29.694013"
+    },
+    "conv_email:john.doe@example.com_20260305213749": {
+      "conversation_id": "conv_email:john.doe@example.com_20260305213749",
+      "customer_id": "email:john.doe@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi, I'm trying to reset my password but I'm not receiving the reset email. Can you help? I've checked my spam folder and waited over an hour. This is quite urgent as I need to access my account for an important meeting.",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "bug_report",
+            "notifications",
+            "export_import"
+          ],
+          "timestamp": "2026-03-05T21:37:49.659459"
+        }
+      ],
+      "sentiment_history": [
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "bug_report",
+        "notifications",
+        "export_import"
+      ],
+      "resolution_status": "escalated",
+      "escalated": true,
+      "escalation_reason": "High priority: urgent sentiment with ['password_reset', 'bug_report', 'notifications', 'export_import']",
+      "created_at": "2026-03-05T21:37:49.678679",
+      "last_updated": "2026-03-05T21:37:49.823225"
+    },
+    "conv_email:sarah.smith@company.com_20260305213750": {
+      "conversation_id": "conv_email:sarah.smith@company.com_20260305213750",
+      "customer_id": "email:sarah.smith@company.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We're interested in upgrading to Enterprise but have questions about volume pricing and SSO integration. Our team has grown to 50+ members and we need advanced features.",
+          "sentiment": "neutral",
+          "topics": [
+            "billing",
+            "team_management",
+            "integration",
+            "feature_request"
+          ],
+          "timestamp": "2026-03-05T21:37:50.450514"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear Sarah Smith,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: Billing Question - Enterprise Plan\n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-05T21:37:54.008069"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "billing",
+        "team_management",
+        "integration",
+        "feature_request"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:37:50.451206",
+      "last_updated": "2026-03-05T21:37:54.358177"
+    },
+    "conv_email:frustrated.user@example.com_20260305213751": {
+      "conversation_id": "conv_email:frustrated.user@example.com_20260305213751",
+      "customer_id": "email:frustrated.user@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Our entire team cannot access the platform. This is causing major issues for our business. Need immediate help! We have deadlines and this is completely unacceptable!",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "team_management",
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T21:37:51.571822"
+        }
+      ],
+      "sentiment_history": [
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "team_management",
+        "bug_report"
+      ],
+      "resolution_status": "escalated",
+      "escalated": true,
+      "escalation_reason": "Critical issue: platform down",
+      "created_at": "2026-03-05T21:37:51.573041",
+      "last_updated": "2026-03-05T21:37:51.642646"
+    },
+    "conv_email:mike.j@example.com_20260305213801": {
+      "conversation_id": "conv_email:mike.j@example.com_20260305213801",
+      "customer_id": "email:mike.j@example.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Would love to see a dark mode option in the settings. Many of our team work late hours and this would reduce eye strain significantly. This would be a game-changer for night owls like me!",
+          "sentiment": "positive",
+          "topics": [
+            "team_management",
+            "feature_request"
+          ],
+          "timestamp": "2026-03-05T21:38:01.800864"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Mike Johnson,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Feature Request: Dark Mode\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T21:38:07.509249"
+        }
+      ],
+      "sentiment_history": [
+        "positive"
+      ],
+      "topics_discussed": [
+        "team_management",
+        "feature_request"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:38:01.802712",
+      "last_updated": "2026-03-05T21:38:07.640617"
+    },
+    "conv_email:lisa.chen@example.com_20260305213802": {
+      "conversation_id": "conv_email:lisa.chen@example.com_20260305213802",
+      "customer_id": "email:lisa.chen@example.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The Slack integration stopped sending notifications yesterday. We've tried reconnecting but still no luck. This is affecting our team's workflow significantly.",
+          "sentiment": "concerned",
+          "topics": [
+            "team_management",
+            "integration",
+            "automation",
+            "bug_report",
+            "notifications"
+          ],
+          "timestamp": "2026-03-05T21:38:02.268640"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Lisa Chen,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Integration with Slack not working\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T21:38:09.727305"
+        }
+      ],
+      "sentiment_history": [
+        "concerned"
+      ],
+      "topics_discussed": [
+        "team_management",
+        "integration",
+        "automation",
+        "bug_report",
+        "notifications"
+      ],
+      "resolution_status": "open",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:38:02.270133",
+      "last_updated": "2026-03-05T21:38:09.727899"
+    },
+    "conv_email:demo@example.com_20260305214416": {
+      "conversation_id": "conv_email:demo@example.com_20260305214416",
+      "customer_id": "email:demo@example.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "i want to update",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-05T21:44:16.875610"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Demo User,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Demo Inquiry\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T21:44:21.349021"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:44:16.951391",
+      "last_updated": "2026-03-05T21:44:21.717511"
+    },
+    "conv_email:john.doe@example.com_20260305214440": {
+      "conversation_id": "conv_email:john.doe@example.com_20260305214440",
+      "customer_id": "email:john.doe@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi, I'm trying to reset my password but I'm not receiving the reset email. Can you help? I've checked my spam folder and waited over an hour. This is quite urgent as I need to access my account for an important meeting.",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "bug_report",
+            "notifications",
+            "export_import"
+          ],
+          "timestamp": "2026-03-05T21:44:40.624859"
+        }
+      ],
+      "sentiment_history": [
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "bug_report",
+        "notifications",
+        "export_import"
+      ],
+      "resolution_status": "escalated",
+      "escalated": true,
+      "escalation_reason": "High priority: urgent sentiment with ['password_reset', 'bug_report', 'notifications', 'export_import']",
+      "created_at": "2026-03-05T21:44:40.626006",
+      "last_updated": "2026-03-05T21:44:40.690313"
+    },
+    "conv_email:sarah.smith@company.com_20260305214442": {
+      "conversation_id": "conv_email:sarah.smith@company.com_20260305214442",
+      "customer_id": "email:sarah.smith@company.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We're interested in upgrading to Enterprise but have questions about volume pricing and SSO integration. Our team has grown to 50+ members and we need advanced features.",
+          "sentiment": "neutral",
+          "topics": [
+            "billing",
+            "team_management",
+            "integration",
+            "feature_request"
+          ],
+          "timestamp": "2026-03-05T21:44:42.266505"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear Sarah Smith,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: Billing Question - Enterprise Plan\n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-05T21:44:46.131840"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "billing",
+        "team_management",
+        "integration",
+        "feature_request"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:44:42.267109",
+      "last_updated": "2026-03-05T21:44:46.397930"
+    },
+    "conv_email:frustrated.user@example.com_20260305214443": {
+      "conversation_id": "conv_email:frustrated.user@example.com_20260305214443",
+      "customer_id": "email:frustrated.user@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Our entire team cannot access the platform. This is causing major issues for our business. Need immediate help! We have deadlines and this is completely unacceptable!",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "team_management",
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T21:44:43.390880"
+        }
+      ],
+      "sentiment_history": [
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "team_management",
+        "bug_report"
+      ],
+      "resolution_status": "escalated",
+      "escalated": true,
+      "escalation_reason": "Critical issue: platform down",
+      "created_at": "2026-03-05T21:44:43.392401",
+      "last_updated": "2026-03-05T21:44:43.579869"
+    },
+    "conv_email:john.doe@example.com_20260305214722": {
+      "conversation_id": "conv_email:john.doe@example.com_20260305214722",
+      "customer_id": "email:john.doe@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi, I'm trying to reset my password but I'm not receiving the reset email. Can you help? I've checked my spam folder and waited over an hour. This is quite urgent as I need to access my account for an important meeting.",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "bug_report",
+            "notifications",
+            "export_import"
+          ],
+          "timestamp": "2026-03-05T21:47:22.606405"
+        }
+      ],
+      "sentiment_history": [
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "bug_report",
+        "notifications",
+        "export_import"
+      ],
+      "resolution_status": "escalated",
+      "escalated": true,
+      "escalation_reason": "High priority: urgent sentiment with ['password_reset', 'bug_report', 'notifications', 'export_import']",
+      "created_at": "2026-03-05T21:47:22.607191",
+      "last_updated": "2026-03-05T21:47:22.761801"
+    },
+    "conv_email:john.doe@example.com_20260305215036": {
+      "conversation_id": "conv_email:john.doe@example.com_20260305215036",
+      "customer_id": "email:john.doe@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi, I'm trying to reset my password but I'm not receiving the reset email. Can you help? I've checked my spam folder and waited over an hour. This is quite urgent as I need to access my account for an important meeting.",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "bug_report",
+            "notifications",
+            "export_import"
+          ],
+          "timestamp": "2026-03-05T21:50:36.077933"
+        }
+      ],
+      "sentiment_history": [
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "bug_report",
+        "notifications",
+        "export_import"
+      ],
+      "resolution_status": "escalated",
+      "escalated": true,
+      "escalation_reason": "High priority: urgent sentiment with ['password_reset', 'bug_report', 'notifications', 'export_import']",
+      "created_at": "2026-03-05T21:50:36.079088",
+      "last_updated": "2026-03-05T21:50:36.274229"
+    },
+    "conv_email:john@example.com_20260305215814": {
+      "conversation_id": "conv_email:john@example.com_20260305215814",
+      "customer_id": "email:john@example.com",
+      "channel": "email",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need help resetting my password",
+          "sentiment": "concerned",
+          "topics": [
+            "password_reset"
+          ],
+          "timestamp": "2026-03-05T21:58:14.029278"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear John Doe,\n\nThank you for contacting FlowSync Support. I understand you're reaching out about: Password Reset\n\nOur team is reviewing your inquiry and will provide a detailed response shortly. \n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-05T21:58:17.259657"
+        },
+        {
+          "role": "user",
+          "content": "I need help resetting my password",
+          "sentiment": "concerned",
+          "topics": [
+            "password_reset"
+          ],
+          "timestamp": "2026-03-05T22:01:34.698358"
+        },
+        {
+          "role": "assistant",
+          "content": "Dear John Doe,\n\nThank you for your follow-up. I'm continuing to help you with: Password Reset\n\nBased on our conversation, let me provide additional assistance. Our team is reviewing your inquiry and will provide a detailed response shortly.\n\nFor immediate assistance, please visit our help center at help.flowsync.io or check our documentation.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-05T22:01:39.084178"
+        }
+      ],
+      "sentiment_history": [
+        "concerned",
+        "concerned"
+      ],
+      "topics_discussed": [
+        "password_reset"
+      ],
+      "resolution_status": "open",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T21:58:14.031932",
+      "last_updated": "2026-03-05T22:01:39.160967"
+    },
+    "conv_email:test.user@example.com_20260305221013": {
+      "conversation_id": "conv_email:test.user@example.com_20260305221013",
+      "customer_id": "email:test.user@example.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I forgot my password and the reset email is not coming through. I need urgent help!",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "notifications"
+          ],
+          "timestamp": "2026-03-05T22:10:13.349095"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Test User,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Cannot Access My Account\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:10:17.340114"
+        },
+        {
+          "role": "user",
+          "content": "I forgot my password and the reset email is not coming through. I need urgent help!",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "notifications"
+          ],
+          "timestamp": "2026-03-05T22:10:56.209805"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Test User,\n\nThank you for your follow-up regarding: Cannot Access My Account\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:10:59.822836"
+        },
+        {
+          "role": "user",
+          "content": "I forgot my password and the reset email is not coming through. I need urgent help!",
+          "sentiment": "urgent",
+          "topics": [
+            "password_reset",
+            "notifications"
+          ],
+          "timestamp": "2026-03-05T22:11:40.868678"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Test User,\n\nThank you for your follow-up regarding: Cannot Access My Account\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:44.683538"
+        }
+      ],
+      "sentiment_history": [
+        "urgent",
+        "urgent",
+        "urgent"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "notifications"
+      ],
+      "resolution_status": "open",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:10:13.349543",
+      "last_updated": "2026-03-05T22:11:44.711465"
+    },
+    "conv_email:billing@company.com_20260305221017": {
+      "conversation_id": "conv_email:billing@company.com_20260305221017",
+      "customer_id": "email:billing@company.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We are interested in upgrading to the Enterprise plan. Can you provide volume pricing for 50 users?",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-05T22:10:17.425842"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello John Smith,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Question About Enterprise Pricing\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:10:19.711003"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:10:17.426769",
+      "last_updated": "2026-03-05T22:10:19.721056"
+    },
+    "conv_email:feedback@startup.io_20260305221019": {
+      "conversation_id": "conv_email:feedback@startup.io_20260305221019",
+      "customer_id": "email:feedback@startup.io",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Love your product! Would it be possible to add a dark mode? Many of our team work late hours.",
+          "sentiment": "positive",
+          "topics": [
+            "team_management",
+            "feature_request"
+          ],
+          "timestamp": "2026-03-05T22:10:19.792118"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Sarah Johnson,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Dark Mode Request\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:10:21.954600"
+        }
+      ],
+      "sentiment_history": [
+        "positive"
+      ],
+      "topics_discussed": [
+        "team_management",
+        "feature_request"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:10:19.792995",
+      "last_updated": "2026-03-05T22:10:21.969662"
+    },
+    "conv_email:memory.test@example.com_20260305221022": {
+      "conversation_id": "conv_email:memory.test@example.com_20260305221022",
+      "customer_id": "email:memory.test@example.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I have a problem with my account login",
+          "sentiment": "concerned",
+          "topics": [
+            "password_reset",
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T22:10:22.993620"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Memory Test User,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Initial Issue\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:10:24.957984"
+        },
+        {
+          "role": "user",
+          "content": "The issue is still not resolved",
+          "sentiment": "concerned",
+          "topics": [
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T22:10:25.025302"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Memory Test User,\n\nThank you for your follow-up regarding: Re: Initial Issue\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:10:27.116395"
+        },
+        {
+          "role": "user",
+          "content": "I have a problem with my account login",
+          "sentiment": "concerned",
+          "topics": [
+            "password_reset",
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T22:11:05.925204"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Memory Test User,\n\nThank you for your follow-up regarding: Initial Issue\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:08.023580"
+        },
+        {
+          "role": "user",
+          "content": "The issue is still not resolved",
+          "sentiment": "concerned",
+          "topics": [
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T22:11:08.108773"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Memory Test User,\n\nThank you for your follow-up regarding: Re: Initial Issue\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:10.275527"
+        },
+        {
+          "role": "user",
+          "content": "I have a problem with my account login",
+          "sentiment": "concerned",
+          "topics": [
+            "password_reset",
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T22:11:50.473216"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Memory Test User,\n\nThank you for your follow-up regarding: Initial Issue\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:52.486544"
+        },
+        {
+          "role": "user",
+          "content": "The issue is still not resolved",
+          "sentiment": "concerned",
+          "topics": [
+            "bug_report"
+          ],
+          "timestamp": "2026-03-05T22:11:52.567322"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Memory Test User,\n\nThank you for your follow-up regarding: Re: Initial Issue\n\nWe're continuing to assist you with this matter. Our support team will respond with an update soon.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:54.925678"
+        }
+      ],
+      "sentiment_history": [
+        "concerned",
+        "concerned",
+        "concerned",
+        "concerned",
+        "concerned",
+        "concerned"
+      ],
+      "topics_discussed": [
+        "password_reset",
+        "bug_report"
+      ],
+      "resolution_status": "open",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:10:22.994003",
+      "last_updated": "2026-03-05T22:11:54.946380"
+    },
+    "conv_email:billing@company.com_20260305221059": {
+      "conversation_id": "conv_email:billing@company.com_20260305221059",
+      "customer_id": "email:billing@company.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We are interested in upgrading to the Enterprise plan. Can you provide volume pricing for 50 users?",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-05T22:10:59.886006"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello John Smith,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Question About Enterprise Pricing\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:02.437084"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:10:59.886899",
+      "last_updated": "2026-03-05T22:11:02.451817"
+    },
+    "conv_email:feedback@startup.io_20260305221102": {
+      "conversation_id": "conv_email:feedback@startup.io_20260305221102",
+      "customer_id": "email:feedback@startup.io",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Love your product! Would it be possible to add a dark mode? Many of our team work late hours.",
+          "sentiment": "positive",
+          "topics": [
+            "team_management",
+            "feature_request"
+          ],
+          "timestamp": "2026-03-05T22:11:02.504761"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Sarah Johnson,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Dark Mode Request\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:04.980043"
+        }
+      ],
+      "sentiment_history": [
+        "positive"
+      ],
+      "topics_discussed": [
+        "team_management",
+        "feature_request"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:11:02.505464",
+      "last_updated": "2026-03-05T22:11:04.998337"
+    },
+    "conv_email:billing@company.com_20260305221144": {
+      "conversation_id": "conv_email:billing@company.com_20260305221144",
+      "customer_id": "email:billing@company.com",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We are interested in upgrading to the Enterprise plan. Can you provide volume pricing for 50 users?",
+          "sentiment": "neutral",
+          "topics": [
+            "general"
+          ],
+          "timestamp": "2026-03-05T22:11:44.773033"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello John Smith,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Question About Enterprise Pricing\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:47.114431"
+        }
+      ],
+      "sentiment_history": [
+        "neutral"
+      ],
+      "topics_discussed": [
+        "general"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:11:44.773606",
+      "last_updated": "2026-03-05T22:11:47.135826"
+    },
+    "conv_email:feedback@startup.io_20260305221147": {
+      "conversation_id": "conv_email:feedback@startup.io_20260305221147",
+      "customer_id": "email:feedback@startup.io",
+      "channel": "webform",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Love your product! Would it be possible to add a dark mode? Many of our team work late hours.",
+          "sentiment": "positive",
+          "topics": [
+            "team_management",
+            "feature_request"
+          ],
+          "timestamp": "2026-03-05T22:11:47.189893"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello Sarah Johnson,\n\nThank you for contacting FlowSync. We've received your inquiry regarding: Dark Mode Request\n\nOur support team is reviewing your message and will respond with a detailed answer soon. You'll receive a notification when we have an update.\n\nFor immediate help, visit our documentation at help.flowsync.io.\n\nThank you for your patience!",
+          "timestamp": "2026-03-05T22:11:49.516026"
+        }
+      ],
+      "sentiment_history": [
+        "positive"
+      ],
+      "topics_discussed": [
+        "team_management",
+        "feature_request"
+      ],
+      "resolution_status": "solved",
+      "escalated": false,
+      "escalation_reason": null,
+      "created_at": "2026-03-05T22:11:47.190603",
+      "last_updated": "2026-03-05T22:11:49.526992"
+    }
+  },
+  "customers": {
+    "email:cross@test.com": {
+      "customer_id": "email:cross@test.com",
+      "email": "cross@test.com",
+      "phone": "",
+      "name": "Cross User",
+      "channels_used": [
+        "email",
+        "whatsapp"
+      ],
+      "total_conversations": 2,
+      "total_messages": 4,
+      "escalation_count": 0,
+      "created_at": "2026-03-01T21:55:48.105696",
+      "last_contacted": "2026-03-01T21:55:52.938341"
+    },
+    "email:test@test.com": {
+      "customer_id": "email:test@test.com",
+      "email": "test@test.com",
+      "phone": "",
+      "name": "Test",
+      "channels_used": [
+        "email"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-01T21:56:09.093177",
+      "last_contacted": "2026-03-01T21:56:11.790659"
+    },
+    "name:anonymous user": {
+      "customer_id": "name:anonymous user",
+      "email": "",
+      "phone": "",
+      "name": "Anonymous User",
+      "channels_used": [
+        "whatsapp"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-01T21:56:11.823070",
+      "last_contacted": "2026-03-01T21:56:14.621137"
+    },
+    "email:test@example.com": {
+      "customer_id": "email:test@example.com",
+      "email": "test@example.com",
+      "phone": "",
+      "name": "Test User",
+      "channels_used": [
+        "email"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:23:39.122396",
+      "last_contacted": "2026-03-05T21:23:43.062288"
+    },
+    "email:sarah.smith@company.com": {
+      "customer_id": "email:sarah.smith@company.com",
+      "email": "sarah.smith@company.com",
+      "phone": "",
+      "name": "sarah.smith@company.com",
+      "channels_used": [
+        "email"
+      ],
+      "total_conversations": 3,
+      "total_messages": 6,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:25:41.335677",
+      "last_contacted": "2026-03-05T21:44:46.398505"
+    },
+    "name:+923151200841": {
+      "customer_id": "name:+923151200841",
+      "email": "",
+      "phone": "",
+      "name": "+923151200841",
+      "channels_used": [
+        "whatsapp"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:26:26.995432",
+      "last_contacted": "2026-03-05T21:26:29.694021"
+    },
+    "email:john.doe@example.com": {
+      "customer_id": "email:john.doe@example.com",
+      "email": "john.doe@example.com",
+      "phone": "",
+      "name": "John Doe",
+      "channels_used": [
+        "email"
+      ],
+      "total_conversations": 4,
+      "total_messages": 4,
+      "escalation_count": 4,
+      "created_at": "2026-03-05T21:37:49.468762",
+      "last_contacted": "2026-03-05T21:50:36.079111"
+    },
+    "email:frustrated.user@example.com": {
+      "customer_id": "email:frustrated.user@example.com",
+      "email": "frustrated.user@example.com",
+      "phone": "",
+      "name": "Frustrated User",
+      "channels_used": [
+        "email"
+      ],
+      "total_conversations": 2,
+      "total_messages": 2,
+      "escalation_count": 2,
+      "created_at": "2026-03-05T21:37:51.473327",
+      "last_contacted": "2026-03-05T21:44:43.392427"
+    },
+    "email:mike.j@example.com": {
+      "customer_id": "email:mike.j@example.com",
+      "email": "mike.j@example.com",
+      "phone": "",
+      "name": "Mike Johnson",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:38:01.679696",
+      "last_contacted": "2026-03-05T21:38:07.640632"
+    },
+    "email:lisa.chen@example.com": {
+      "customer_id": "email:lisa.chen@example.com",
+      "email": "lisa.chen@example.com",
+      "phone": "",
+      "name": "Lisa Chen",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:38:02.036511",
+      "last_contacted": "2026-03-05T21:38:09.727925"
+    },
+    "email:demo@example.com": {
+      "customer_id": "email:demo@example.com",
+      "email": "demo@example.com",
+      "phone": "",
+      "name": "Demo User",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 1,
+      "total_messages": 2,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:44:16.279201",
+      "last_contacted": "2026-03-05T21:44:21.717595"
+    },
+    "email:john@example.com": {
+      "customer_id": "email:john@example.com",
+      "email": "john@example.com",
+      "phone": "",
+      "name": "John Doe",
+      "channels_used": [
+        "email"
+      ],
+      "total_conversations": 1,
+      "total_messages": 4,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T21:58:13.884220",
+      "last_contacted": "2026-03-05T22:01:39.160981"
+    },
+    "email:test.user@example.com": {
+      "customer_id": "email:test.user@example.com",
+      "email": "test.user@example.com",
+      "phone": "",
+      "name": "Test User",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 1,
+      "total_messages": 6,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T22:10:13.310131",
+      "last_contacted": "2026-03-05T22:11:44.711484"
+    },
+    "email:billing@company.com": {
+      "customer_id": "email:billing@company.com",
+      "email": "billing@company.com",
+      "phone": "",
+      "name": "John Smith",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 3,
+      "total_messages": 6,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T22:10:17.388399",
+      "last_contacted": "2026-03-05T22:11:47.135843"
+    },
+    "email:feedback@startup.io": {
+      "customer_id": "email:feedback@startup.io",
+      "email": "feedback@startup.io",
+      "phone": "",
+      "name": "Sarah Johnson",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 3,
+      "total_messages": 6,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T22:10:19.756557",
+      "last_contacted": "2026-03-05T22:11:49.527006"
+    },
+    "email:memory.test@example.com": {
+      "customer_id": "email:memory.test@example.com",
+      "email": "memory.test@example.com",
+      "phone": "",
+      "name": "Memory Test User",
+      "channels_used": [
+        "webform"
+      ],
+      "total_conversations": 1,
+      "total_messages": 12,
+      "escalation_count": 0,
+      "created_at": "2026-03-05T22:10:22.945960",
+      "last_contacted": "2026-03-05T22:11:54.946409"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# FlowSync Customer Success FTE - Helm Chart
+# A more advanced deployment option than raw YAML
+
+apiVersion: v2
+name: customer-success-fte
+description: FlowSync Customer Success AI Agent
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+
+keywords:
+- customer-success
+- ai-agent
+- flowsync
+- support
+
+maintainers:
+- name: FlowSync Engineering
+  email: engineering@flowsync.io
+
+dependencies:
+- name: postgresql
+  version: "12.x"
+  repository: "https://charts.bitnami.com/bitnami"
+  condition: postgresql.enabled
+- name: kafka
+  version: "20.x"
+  repository: "https://charts.bitnami.com/bitnami"
+  condition: kafka.enabled

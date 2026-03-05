@@ -1,0 +1,7 @@
+.env 
+credentials.json 
+token.json 
+INTEGRATION_COMPLETE.md 
+__pycache__/ 
+*.pyc 
+venv/ 

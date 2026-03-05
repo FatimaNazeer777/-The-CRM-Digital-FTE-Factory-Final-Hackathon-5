@@ -1,0 +1,46 @@
+# FlowSync Customer Success FTE - Kustomize Configuration
+# Use: kubectl apply -k production/k8s/
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: flowsync-fte
+
+resources:
+- namespace.yaml
+- configmap.yaml
+- secret.yaml
+- rbac.yaml
+- deployment-api.yaml
+- deployment-worker.yaml
+- hpa.yaml
+- pdb-network.yaml
+- monitoring.yaml
+
+# Images configuration
+images:
+- name: flowsync/customer-success-fte
+  newTag: latest
+
+# Common labels
+commonLabels:
+  app.kubernetes.io/name: customer-success-fte
+  app.kubernetes.io/component: ai-agent
+  app.kubernetes.io/part-of: flowsync
+
+# ConfigMap generator (optional overrides)
+configMapGenerator:
+- name: fte-config-overrides
+  namespace: flowsync-fte
+  behavior: merge
+  literals:
+  - ENVIRONMENT=production
+  - LOG_LEVEL=INFO
+
+# Secret generator (use external secrets in production)
+secretGenerator:
+- name: fte-secrets-generator
+  namespace: flowsync-fte
+  behavior: merge
+  literals:
+  - GEMINI_API_KEY=placeholder-replace-with-actual

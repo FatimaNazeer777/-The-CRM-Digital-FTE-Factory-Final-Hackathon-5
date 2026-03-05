@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowSync AI - Next-Gen Customer Success</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* ============================================================================
+           ROOT & RESET
+           ============================================================================ */
+        :root {
+            --bg-primary: #020817;
+            --bg-secondary: #0a1128;
+            --bg-tertiary: #111827;
+            --neon-teal: #00f0c8;
+            --neon-violet: #7c3aed;
+            --neon-blue: #00b4d8;
+            --neon-pink: #ec4899;
+            --neon-amber: #f59e0b;
+            --neon-green: #10b981;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: none;
+        }
+
+        /* ============================================================================
+           CUSTOM CURSOR 3.0 - ULTRA
+           ============================================================================ */
+        #cursor-ring {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--neon-teal);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        height 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        border-color 0.4s,
+                        box-shadow 0.4s;
+            box-shadow: 
+                0 0 30px rgba(0, 240, 200, 0.6),
+                inset 0 0 30px rgba(0, 240, 200, 0.2);
+        }
+
+        #cursor-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff, var(--neon-teal));
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                0 0 40px var(--neon-teal),
+                0 0 80px var(--neon-teal);
+        }
+
+        #cursor-ring.hover {
+            width: 100px;
+            height: 100px;
+            border-color: var(--neon-violet);
+            box-shadow: 
+                0 0 60px rgba(124, 58, 237, 0.8),
+                inset 0 0 50px rgba(124, 58, 237, 0.3);
+            background: radial-gradient(circle, rgba(124,58,237,0.15), transparent 70%);
+        }
+
+        #cursor-ring.click {
+            width: 40px;
+            height: 40px;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 100px rgba(236, 72, 153, 1);
+        }
+
+        /* ============================================================================
+           ANIMATED BACKGROUND
+           ============================================================================ */
+        #bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 200, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 200, 0.04) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: grid-move 30s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes grid-move {
+            0% { transform: perspective(600px) rotateX(60deg) translateY(0) scale(1.5); }
+            100% { transform: perspective(600px) rotateX(60deg) translateY(80px) scale(1.5); }
+        }
+
+        /* ============================================================================
+           ANIMATIONS - ENHANCED
+           ============================================================================ */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            25% { transform: translate3d(0, -50px, 0) rotate(10deg); }
+            50% { transform: translate3d(0, -30px, 0) rotate(0deg); }
+            75% { transform: translate3d(0, -50px, 0) rotate(-10deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                opacity: 0.3; 
+                transform: scale(1); 
+                box-shadow: 0 0 50px currentColor; 
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.4); 
+                box-shadow: 0 0 100px currentColor, 0 0 200px currentColor; 
+            }
+        }
+
+        @keyframes reveal-up {
+            from { opacity: 0; transform: translate3d(0, 200px, 0); filter: blur(40px); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -300% center; }
+            100% { background-position: 300% center; }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg) scale(0); opacity: 1; }
+            10% { transform: translateY(-50vh) rotate(72deg) scale(1.3); }
+            100% { transform: translateY(100vh) rotate(1440deg) scale(0.4); opacity: 0; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            animation: confetti-fall 3s ease-out forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            20%, 60% { transform: translateX(-20px) rotate(-10deg); }
+            40%, 80% { transform: translateX(20px) rotate(10deg); }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 30px var(--neon-teal), 0 0 60px var(--neon-teal), 0 0 90px var(--neon-teal); }
+            50% { box-shadow: 0 0 60px var(--neon-teal), 0 0 120px var(--neon-teal), 0 0 180px var(--neon-teal); }
+        }
+
+        @keyframes border-flow {
+            0% { border-color: var(--neon-teal); }
+            25% { border-color: var(--neon-violet); }
+            50% { border-color: var(--neon-blue); }
+            75% { border-color: var(--neon-pink); }
+            100% { border-color: var(--neon-teal); }
+        }
+
+        @keyframes text-shimmer {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            50% { filter: hue-rotate(40deg) brightness(1.4); }
+            100% { filter: hue-rotate(0deg) brightness(1); }
+        }
+
+        @keyframes orb-float {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+            20% { transform: translate3d(40px, -40px, 0) scale(1.2) rotate(90deg); }
+            40% { transform: translate3d(0, -80px, 0) scale(1.4) rotate(180deg); }
+            60% { transform: translate3d(-40px, -40px, 0) scale(1.2) rotate(270deg); }
+            80% { transform: translate3d(0, -40px, 0) scale(1.1) rotate(360deg); }
+        }
+
+        @keyframes robot-hover {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        @keyframes sparkle-anim {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================================================
+           TYPOGRAPHY 3.0 - ULTRA
+           ============================================================================ */
+        .text-hero {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+            background: linear-gradient(
+                135deg, 
+                #fff 0%, 
+                var(--neon-teal) 15%, 
+                var(--neon-violet) 30%, 
+                var(--neon-blue) 45%, 
+                var(--neon-pink) 60%, 
+                var(--neon-amber) 75%,
+                #fff 100%
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite, text-shimmer 3s ease infinite;
+            filter: 
+                drop-shadow(0 0 50px rgba(0, 240, 200, 0.8))
+                drop-shadow(0 0 100px rgba(124, 58, 237, 0.5))
+                drop-shadow(0 0 150px rgba(0, 180, 216, 0.3));
+            position: relative;
+        }
+
+        .text-hero::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: blur(20px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .text-h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .text-h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+        }
+
+        .text-glow {
+            text-shadow: 
+                0 0 15px rgba(0, 240, 200, 1),
+                0 0 30px rgba(0, 240, 200, 0.8),
+                0 0 60px rgba(0, 240, 200, 0.6),
+                0 0 120px rgba(0, 240, 200, 0.4),
+                0 0 180px rgba(0, 240, 200, 0.2);
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-blue), var(--neon-pink));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        /* ============================================================================
+           GLASSMORPHISM 4.0 - ULTRA
+           ============================================================================ */
+        .glass-card {
+            background: linear-gradient(
+                135deg, 
+                rgba(255,255,255,0.02) 0%, 
+                rgba(255,255,255,0.005) 50%,
+                rgba(255,255,255,0.01) 100%
+            );
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            box-shadow: 
+                0 12px 48px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(0, 240, 200, 0.08);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,240,200,0.2) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.7s;
+            pointer-events: none;
+            animation: shimmer 4s linear infinite;
+            background-size: 200% 200%;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 32px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-blue), var(--neon-pink), var(--neon-teal));
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.4;
+            animation: border-flow 5s linear infinite, shimmer 4s linear infinite;
+            pointer-events: none;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 240, 200, 0.6);
+            box-shadow: 
+                0 40px 120px rgba(0, 240, 200, 0.4),
+                0 0 200px rgba(0, 240, 200, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 0 0 1px rgba(0, 240, 200, 0.3);
+            transform: translate3d(0, -20px, 0) scale(1.05);
+        }
+
+        .glass-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100000;
+            background: rgba(2, 8, 23, 0.7);
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-nav.scrolled {
+            background: rgba(2, 8, 23, 0.98);
+            box-shadow: 0 15px 80px rgba(0, 0, 0, 0.8), 0 0 150px rgba(0, 240, 200, 0.15);
+            border-bottom: 1px solid rgba(0, 240, 200, 0.3);
+        }
+
+        /* ============================================================================
+           3D ROBOT AGENT - ULTRA ANIMATED
+           ============================================================================ */
+        .robot-3d {
+            width: 220px;
+            height: 320px;
+            position: relative;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            animation: robot-hover 4s ease-in-out infinite;
+        }
+
+        .robot-head {
+            width: 140px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(0,240,200,0.3), rgba(124,58,237,0.3));
+            border: 3px solid rgba(0,240,200,0.8);
+            border-radius: 70px;
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            backdrop-filter: blur(15px);
+            box-shadow: 
+                0 0 100px rgba(0,240,200,0.6),
+                inset 0 0 60px rgba(0,240,200,0.3);
+            transform: translateZ(60px);
+        }
+
+        .robot-antenna {
+            width: 6px;
+            height: 50px;
+            background: linear-gradient(to top, var(--neon-teal), transparent);
+            position: absolute;
+            top: -40px;
+            left: 107px;
+            border-radius: 3px;
+            box-shadow: 0 0 30px var(--neon-teal);
+        }
+
+        .robot-antenna::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #fff, var(--neon-teal));
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            left: -5px;
+            animation: pulse-glow 2s infinite;
+            box-shadow: 0 0 50px var(--neon-teal), 0 0 100px var(--neon-teal);
+        }
+
+        .robot-eye {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,255,255,0.5));
+            border-radius: 50%;
+            position: absolute;
+            top: 45px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255,255,255,0.9);
+            transform: translateZ(80px);
+        }
+
+        .robot-eye.left { left: 25px; }
+        .robot-eye.right { right: 25px; }
+
+        .robot-eye::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--neon-teal), var(--neon-violet));
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            animation: pulse-glow 2s infinite;
+            box-shadow: 0 0 60px var(--neon-teal);
+        }
+
+        .robot-eye::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            background: radial-gradient(circle, rgba(0,240,200,0.4), transparent 60%);
+            border-radius: 50%;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .robot-body {
+            width: 160px;
+            height: 180px;
+            background: linear-gradient(135deg, rgba(0,240,200,0.25), rgba(124,58,237,0.25));
+            border: 3px solid rgba(0,240,200,0.6);
+            border-radius: 80px;
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            backdrop-filter: blur(15px);
+            box-shadow: 
+                0 0 80px rgba(0,240,200,0.4),
+                inset 0 0 60px rgba(0,240,200,0.2);
+            transform: translateZ(40px);
+        }
+
+        .robot-arm {
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(0,240,200,0.3), rgba(124,58,237,0.3));
+            border: 2px solid rgba(0,240,200,0.5);
+            border-radius: 20px;
+            position: absolute;
+            top: 180px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0,240,200,0.3);
+        }
+
+        .robot-arm.left { 
+            left: 5px; 
+            transform: rotate(25deg) translateZ(30px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .robot-arm.right { 
+            right: 5px; 
+            transform: rotate(-25deg) translateZ(30px);
+            animation: float 3s ease-in-out infinite;
+            animation-delay: -1.5s;
+        }
+
+        .robot-chest-light {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(0,240,200,0.6), rgba(124,58,237,0.3), transparent 70%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            animation: pulse-glow 2s infinite;
+            box-shadow: 0 0 80px var(--neon-teal);
+            transform: translateZ(70px);
+        }
+
+        /* ============================================================================
+           BUTTONS 3.0 - ULTRA
+           ============================================================================ */
+        .btn-primary {
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--neon-teal) 0%, var(--neon-violet) 50%, var(--neon-blue) 100%);
+            background-size: 300% 300%;
+            border: none;
+            border-radius: 20px;
+            color: var(--bg-primary);
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: gradient-shift 3s ease infinite;
+            box-shadow: 
+                0 15px 50px rgba(0, 240, 200, 0.5),
+                0 0 100px rgba(0, 240, 200, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            transition: left 0.8s;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, #fff, var(--neon-teal), #fff);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: shimmer 3s linear infinite;
+            background-size: 200% 200%;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translate3d(0, -10px, 0) scale(1.1);
+            box-shadow: 
+                0 40px 100px rgba(0, 240, 200, 0.7),
+                0 0 200px rgba(0, 240, 200, 0.5),
+                0 0 300px rgba(124, 58, 237, 0.4);
+        }
+
+        /* ============================================================================
+           INPUTS 3.0 - ULTRA
+           ============================================================================ */
+        .input-glass {
+            width: 100%;
+            padding: 20px 24px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .input-glass:focus {
+            outline: none;
+            border-color: var(--neon-teal);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 0 0 6px rgba(0, 240, 200, 0.15),
+                0 0 80px rgba(0, 240, 200, 0.4),
+                0 0 150px rgba(0, 240, 200, 0.2);
+        }
+
+        .input-glass.error {
+            border-color: var(--neon-pink);
+            animation: shake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+            box-shadow: 0 0 80px rgba(236, 72, 153, 0.5);
+        }
+
+        /* ============================================================================
+           LOADING SCREEN 3.0 - ULTRA
+           ============================================================================ */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #0a1128 0%, #020817 100%);
+            z-index: 1000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.2s, visibility 1.2s;
+            overflow: hidden;
+        }
+
+        #loading-screen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0,240,200,0.15), transparent 60%);
+            animation: pulse-glow 2.5s ease-in-out infinite;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-robot {
+            width: 160px;
+            height: 220px;
+            position: relative;
+            animation: robot-hover 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .loader-robot-head {
+            width: 110px;
+            height: 90px;
+            background: linear-gradient(135deg, rgba(0,240,200,0.5), rgba(124,58,237,0.5));
+            border: 3px solid rgba(0,240,200,0.9);
+            border-radius: 55px;
+            position: absolute;
+            top: 40px;
+            left: 25px;
+            box-shadow: 
+                0 0 120px rgba(0, 240, 200, 0.9),
+                inset 0 0 60px rgba(0, 240, 200, 0.4);
+            backdrop-filter: blur(15px);
+        }
+
+        .loader-robot-eye {
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle, rgba(255,255,255,0.98), rgba(255,255,255,0.6));
+            border-radius: 50%;
+            position: absolute;
+            top: 32px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255,255,255,0.9);
+        }
+
+        .loader-robot-eye.left { left: 20px; }
+        .loader-robot-eye.right { right: 20px; }
+
+        .loader-robot-eye::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, var(--neon-teal), var(--neon-violet));
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            animation: pulse-glow 2s infinite;
+            box-shadow: 0 0 60px var(--neon-teal);
+        }
+
+        .loader-text {
+            position: absolute;
+            bottom: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--neon-teal);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 30px rgba(0,240,200,0.9);
+            animation: text-shimmer 2.5s infinite;
+        }
+
+        .loader-bar {
+            width: 240px;
+            height: 5px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+            border: 1px solid rgba(0,240,200,0.4);
+            box-shadow: 0 0 40px rgba(0,240,200,0.4);
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-teal), var(--neon-violet), var(--neon-blue), var(--neon-pink), var(--neon-teal));
+            background-size: 400% 100%;
+            width: 0%;
+            animation: load-progress 3s ease-in-out forwards, gradient-shift 2.5s linear infinite;
+            box-shadow: 0 0 60px var(--neon-teal);
+        }
+
+        @keyframes load-progress {
+            0% { width: 0%; }
+            30% { width: 45%; }
+            60% { width: 75%; }
+            100% { width: 100%; }
+        }
+
+        /* ============================================================================
+           SCROLL PROGRESS 3.0 - ULTRA
+           ============================================================================ */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-teal), var(--neon-violet), var(--neon-blue), var(--neon-pink), var(--neon-teal));
+            background-size: 400% 100%;
+            z-index: 1000001;
+            width: 0%;
+            transition: width 0.1s;
+            box-shadow: 
+                0 0 40px rgba(0, 240, 200, 1),
+                0 0 80px rgba(124, 58, 237, 0.6),
+                0 0 120px rgba(0, 180, 216, 0.4);
+            animation: gradient-shift 3s linear infinite;
+        }
+
+        /* ============================================================================
+           PARTICLE BURST 3.0 - ULTRA
+           ============================================================================ */
+        .particle-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999998;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: particle-explode 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            box-shadow: 0 0 30px currentColor;
+        }
+
+        @keyframes particle-explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* ============================================================================
+           RESPONSIVE
+           ============================================================================ */
+        @media (max-width: 768px) {
+            .hide-mobile { display: none; }
+            .text-hero { font-size: 2.5rem; }
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            #cursor-ring, #cursor-dot { display: none; }
+            .robot-3d { transform: scale(0.8); }
+        }
+
+        /* ============================================================================
+           UTILITIES
+           ============================================================================ */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 140px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 4rem; }
+        .mt-8 { margin-top: 4rem; }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-blue), var(--neon-pink));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        /* ============================================================================
+           REVEAL ANIMATION 3.0 - ULTRA
+           ============================================================================ */
+        .reveal-section {
+            opacity: 0;
+            transform: translate3d(0, 200px, 0);
+            transition: all 1.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .stagger-1 { transition-delay: 0.15s; }
+        .stagger-2 { transition-delay: 0.3s; }
+        .stagger-3 { transition-delay: 0.45s; }
+        .stagger-4 { transition-delay: 0.6s; }
+
+        /* ============================================================================
+           FLOATING ORBS 3.0
+           ============================================================================ */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: orb-float 10s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,240,200,0.3), transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124,58,237,0.35), transparent 70%);
+            animation-delay: -3s;
+        }
+
+        .orb-3 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(0,180,216,0.3), transparent 70%);
+            animation-delay: -6s;
+        }
+
+        /* ============================================================================
+           SPARKLE EFFECT
+           ============================================================================ */
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle-anim 2.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle-anim {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+        }
+
+        /* ============================================================================
+           3D CARD SYSTEM 3.0 - ULTRA
+           ============================================================================ */
+        .perspective-container {
+            perspective: 2500px;
+            perspective-origin: center 10%;
+        }
+
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-blue), var(--neon-pink));
+            background-size: 200% 200%;
+            border-radius: 45px;
+            opacity: 0;
+            transition: opacity 1s;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(30px);
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        .card-3d:hover::before {
+            opacity: 0.6;
+        }
+
+        .card-3d:hover {
+            transform: rotateX(25deg) rotateY(-25deg) translateZ(80px);
+        }
+
+        .card-content-3d {
+            transform: translateZ(100px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div id="cursor-ring"></div>
+    <div id="cursor-dot"></div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Animated Background Grid -->
+    <div id="bg-grid"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-robot">
+            <div class="loader-robot-head">
+                <div class="loader-robot-eye left"></div>
+                <div class="loader-robot-eye right"></div>
+            </div>
+            <div class="loader-text">Initializing AI</div>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="three-canvas" style="position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none;"></canvas>
+
+    <!-- Floating Orbs -->
+    <div class="floating-orb orb-1 hide-mobile" style="top: 10%; right: 5%;"></div>
+    <div class="floating-orb orb-2 hide-mobile" style="bottom: 20%; left: 5%;"></div>
+    <div class="floating-orb orb-3 hide-mobile" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" id="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-blue)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 0 50px rgba(0,240,200,0.6);">🤖</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">
+                    <span class="neon-text" style="color: var(--neon-teal); text-shadow: 0 0 30px rgba(0,240,200,0.8);">Flow</span>Sync <span style="font-size: 0.85rem; color: var(--text-secondary);">AI</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 40px;">
+                <a href="#agents" class="hover-trigger" style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; position: relative; font-weight: 600; font-size: 0.95rem;">Agents</a>
+                <a href="#requirements" class="hover-trigger" style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; font-weight: 600; font-size: 0.95rem;">Features</a>
+                <a href="#contact" class="hover-trigger" style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; font-weight: 600; font-size: 0.95rem;">Demo</a>
+            </div>
+            <button class="btn-primary hover-trigger" style="padding: 14px 32px; font-size: 0.85rem;" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="reveal-section" style="min-height: 100vh; display: flex; align-items: center; position: relative; z-index: 2; padding-top: 100px;">
+        <div class="container" style="position: relative; z-index: 3;">
+            <div class="grid-2" style="align-items: center;">
+                <div>
+                    <div style="display: inline-flex; align-items: center; gap: 14px; padding: 12px 24px; background: rgba(0,240,200,0.12); border-radius: 50px; border: 2px solid rgba(0,240,200,0.5); margin-bottom: 28px; box-shadow: 0 0 50px rgba(0,240,200,0.3);">
+                        <span style="width: 12px; height: 12px; background: var(--neon-teal); border-radius: 50%; animation: pulse-glow 2s infinite; box-shadow: 0 0 25px var(--neon-teal);"></span>
+                        <span style="color: var(--neon-teal); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2.5px; font-weight: 600; text-shadow: 0 0 20px rgba(0,240,200,0.5);">Next-Gen AI Agents</span>
+                    </div>
+                    
+                    <h1 class="text-hero" style="margin-bottom: 32px; line-height: 1.2;" data-text="Meet Your New AI Support Team">
+                        <span style="display: block;">Meet Your</span>
+                        <span style="display: block;">New AI</span>
+                        <span style="display: block;">Support Team</span>
+                    </h1>
+                    
+                    <p style="font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 44px; line-height: 1.9; max-width: 620px;">
+                        Three specialized <span class="neon-text" style="color: var(--neon-teal); font-weight: 700; text-shadow: 0 0 30px rgba(0,240,200,0.5);">AI agents</span> working 24/7 across <span class="neon-text" style="color: var(--neon-violet); font-weight: 700; text-shadow: 0 0 30px rgba(124,58,237,0.5);">Email</span>, <span class="neon-text" style="color: var(--neon-blue); font-weight: 700; text-shadow: 0 0 30px rgba(0,180,216,0.5);">WhatsApp</span>, and <span class="neon-text" style="color: var(--neon-pink); font-weight: 700; text-shadow: 0 0 30px rgba(236,72,153,0.5);">Web</span>. 
+                        Resolving <span class="neon-text" style="color: var(--neon-amber); font-weight: 700; text-shadow: 0 0 30px rgba(245,158,11,0.5);">80%+ of tickets</span> instantly.
+                    </p>
+                    
+                    <div class="grid-3" style="margin-bottom: 48px;">
+                        <div class="glass-card" style="padding: 28px;">
+                            <div style="font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 50px rgba(0,240,200,0.5);">$75K→$1K</div>
+                            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px; font-weight: 500;">Cost Reduction</div>
+                        </div>
+                        <div class="glass-card" style="padding: 28px;">
+                            <div style="font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, var(--neon-violet), var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">24/7</div>
+                            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px; font-weight: 500;">Availability</div>
+                        </div>
+                        <div class="glass-card" style="padding: 28px;">
+                            <div style="font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">&lt;2s</div>
+                            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px; font-weight: 500;">Response Time</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <a href="#contact" class="btn-primary hover-trigger">
+                            <span style="margin-right: 10px;">🚀</span> Launch Demo
+                        </a>
+                        <a href="#agents" class="btn-primary hover-trigger" style="background: transparent; border: 2px solid var(--neon-teal); color: var(--neon-teal); box-shadow: 0 0 50px rgba(0,240,200,0.2);">
+                            Meet Agents
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Animated 3D Robot Agent -->
+                <div class="hide-mobile" style="position: relative; display: flex; justify-content: center; align-items: center;">
+                    <div class="robot-3d">
+                        <div class="robot-antenna"></div>
+                        <div class="robot-head">
+                            <div class="robot-eye left"></div>
+                            <div class="robot-eye right"></div>
+                        </div>
+                        <div class="robot-body">
+                            <div class="robot-chest-light"></div>
+                        </div>
+                        <div class="robot-arm left"></div>
+                        <div class="robot-arm right"></div>
+                    </div>
+                    
+                    <!-- Floating particles around robot -->
+                    <div style="position: absolute; top: -80px; right: -80px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(0,240,200,0.4), transparent 70%); filter: blur(60px); animation: pulse-glow 3s infinite;"></div>
+                    <div style="position: absolute; bottom: -60px; left: -80px; width: 130px; height: 130px; background: radial-gradient(circle, rgba(124,58,237,0.5), transparent 70%); filter: blur(50px); animation: pulse-glow 3s infinite; animation-delay: -1.5s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Agents Section -->
+    <section id="agents" class="reveal-section section" style="position: relative; z-index: 2;">
+        <div class="container">
+            <h2 class="text-h1 text-center mb-8">
+                Meet Your <span class="text-gradient">AI Agent Team</span>
+            </h2>
+            <p class="text-center" style="color: var(--text-secondary); font-size: 1.2rem; max-width: 800px; margin: 0 auto 100px; line-height: 1.8;">
+                Three specialized agents, each expert in their channel, working together to provide seamless customer support.
+            </p>
+            
+            <div class="perspective-container" style="perspective: 2500px;">
+                <div class="grid-3">
+                    <!-- Email Agent -->
+                    <div class="card-3d glass-card" style="padding: 50px 40px 50px;">
+                        <div class="card-content-3d">
+                            <!-- Animated Robot Emoji at Top -->
+                            <div style="text-align: center; margin-bottom: 24px; position: relative;">
+                                <div style="font-size: 5rem; animation: robot-hover 3s ease-in-out infinite; display: inline-block; filter: drop-shadow(0 0 40px rgba(234,67,53,0.6));">🤖</div>
+                                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 2rem; animation: pulse-glow 2s infinite;">📧</div>
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; animation: sparkle-anim 2s infinite;">✨</div>
+                            </div>
+                            <h3 class="text-h2 mb-4" style="text-align: center;">Email Agent</h3>
+                            <p style="color: var(--text-secondary); text-align: center; margin-bottom: 32px; font-size: 1.05rem; line-height: 1.7;">
+                                Master of formal communication. Handles complex threads, attachments, and detailed troubleshooting.
+                            </p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                                <span style="padding: 10px 18px; background: rgba(234,67,53,0.18); border-radius: 24px; font-size: 0.9rem; color: #EA4335; border: 1px solid rgba(234,67,53,0.5); font-weight: 600;">Gmail API</span>
+                                <span style="padding: 10px 18px; background: rgba(234,67,53,0.18); border-radius: 24px; font-size: 0.9rem; color: #EA4335; border: 1px solid rgba(234,67,53,0.5); font-weight: 600;">Threading</span>
+                                <span style="padding: 10px 18px; background: rgba(234,67,53,0.18); border-radius: 24px; font-size: 0.9rem; color: #EA4335; border: 1px solid rgba(234,67,53,0.5); font-weight: 600;">500 words</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp Agent -->
+                    <div class="card-3d glass-card" style="padding: 50px 40px 50px;">
+                        <div class="card-content-3d">
+                            <!-- Animated Robot Emoji at Top -->
+                            <div style="text-align: center; margin-bottom: 24px; position: relative;">
+                                <div style="font-size: 5rem; animation: robot-hover 3s ease-in-out infinite; display: inline-block; filter: drop-shadow(0 0 40px rgba(37,211,102,0.6)); animation-delay: -0.5s;">🤖</div>
+                                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 2rem; animation: pulse-glow 2s infinite; animation-delay: -0.3s;">💬</div>
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; animation: sparkle-anim 2s infinite; animation-delay: -0.7s;">⚡</div>
+                            </div>
+                            <h3 class="text-h2 mb-4" style="text-align: center;">WhatsApp Agent</h3>
+                            <p style="color: var(--text-secondary); text-align: center; margin-bottom: 32px; font-size: 1.05rem; line-height: 1.7;">
+                                Quick and casual. Delivers concise responses under 300 characters with emoji support.
+                            </p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                                <span style="padding: 10px 18px; background: rgba(37,211,102,0.18); border-radius: 24px; font-size: 0.9rem; color: #25D366; border: 1px solid rgba(37,211,102,0.5); font-weight: 600;">Twilio</span>
+                                <span style="padding: 10px 18px; background: rgba(37,211,102,0.18); border-radius: 24px; font-size: 0.9rem; color: #25D366; border: 1px solid rgba(37,211,102,0.5); font-weight: 600;">300 chars</span>
+                                <span style="padding: 10px 18px; background: rgba(37,211,102,0.18); border-radius: 24px; font-size: 0.9rem; color: #25D366; border: 1px solid rgba(37,211,102,0.5); font-weight: 600;">Casual</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Web Form Agent -->
+                    <div class="card-3d glass-card" style="padding: 50px 40px 50px;">
+                        <div class="card-content-3d">
+                            <!-- Animated Robot Emoji at Top -->
+                            <div style="text-align: center; margin-bottom: 24px; position: relative;">
+                                <div style="font-size: 5rem; animation: robot-hover 3s ease-in-out infinite; display: inline-block; filter: drop-shadow(0 0 40px rgba(124,58,237,0.6)); animation-delay: -1s;">🤖</div>
+                                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 2rem; animation: pulse-glow 2s infinite; animation-delay: -0.6s;">🌐</div>
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; animation: sparkle-anim 2s infinite; animation-delay: -1.4s;">🔮</div>
+                            </div>
+                            <h3 class="text-h2 mb-4" style="text-align: center;">Web Agent</h3>
+                            <p style="color: var(--text-secondary); text-align: center; margin-bottom: 32px; font-size: 1.05rem; line-height: 1.7;">
+                                Structured and thorough. Handles categorized tickets with validation and priority routing.
+                            </p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                                <span style="padding: 10px 18px; background: rgba(124,58,237,0.18); border-radius: 24px; font-size: 0.9rem; color: #7c3aed; border: 1px solid rgba(124,58,237,0.5); font-weight: 600;">REST API</span>
+                                <span style="padding: 10px 18px; background: rgba(124,58,237,0.18); border-radius: 24px; font-size: 0.9rem; color: #7c3aed; border: 1px solid rgba(124,58,237,0.5); font-weight: 600;">Validation</span>
+                                <span style="padding: 10px 18px; background: rgba(124,58,237,0.18); border-radius: 24px; font-size: 0.9rem; color: #7c3aed; border: 1px solid rgba(124,58,237,0.5); font-weight: 600;">Routing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements/Features Section -->
+    <section id="requirements" class="reveal-section section" style="position: relative; z-index: 2;">
+        <div class="container">
+            <h2 class="text-h1 text-center mb-8">
+                <span class="text-gradient">18 Features</span> Complete
+            </h2>
+            <p class="text-center" style="color: var(--text-secondary); font-size: 1.2rem; max-width: 800px; margin: 0 auto 80px; line-height: 1.8;">
+                Every feature from the hackathon specification has been implemented and tested.
+            </p>
+            
+            <div class="grid-2" style="align-items: center;">
+                <div class="glass-card" style="padding: 50px;">
+                    <div id="features-list" style="display: grid; gap: 20px;"></div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="display: inline-flex; align-items: center; justify-content: center; width: 300px; height: 300px; border-radius: 50%; background: rgba(0,240,200,0.06); border: 5px solid var(--neon-teal); box-shadow: 0 0 150px rgba(0,240,200,0.5), inset 0 0 150px rgba(0,240,200,0.15); position: relative;">
+                        <div style="text-align: center;">
+                            <div id="progress-percent-large" style="font-size: 5.5rem; font-weight: 700; color: var(--neon-teal); text-shadow: 0 0 80px rgba(0,240,200,1);">100%</div>
+                            <div style="color: var(--text-secondary); font-size: 1.2rem; margin-top: 14px; font-weight: 500;">18/18 Complete</div>
+                        </div>
+                        <!-- Rotating rings -->
+                        <div style="position: absolute; inset: -15px; border-radius: 50%; border: 4px dashed var(--neon-violet); animation: spin-slow 25s linear infinite; opacity: 0.6; box-shadow: 0 0 50px var(--neon-violet);"></div>
+                        <div style="position: absolute; inset: -25px; border-radius: 50%; border: 3px dotted var(--neon-blue); animation: spin-slow 30s linear infinite reverse; opacity: 0.4; box-shadow: 0 0 40px var(--neon-blue);"></div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-top: 40px; font-size: 1.2rem; line-height: 1.8;">All systems operational</p>
+                    <div style="display: flex; gap: 16px; justify-content: center; margin-top: 28px; flex-wrap: wrap;">
+                        <span style="padding: 10px 20px; background: rgba(0,240,200,0.12); border-radius: 24px; font-size: 0.95rem; color: var(--neon-teal); border: 1px solid rgba(0,240,200,0.4); font-weight: 600; box-shadow: 0 0 30px rgba(0,240,200,0.3);">27 Tests</span>
+                        <span style="padding: 10px 20px; background: rgba(124,58,237,0.12); border-radius: 24px; font-size: 0.95rem; color: var(--neon-violet); border: 1px solid rgba(124,58,237,0.4); font-weight: 600; box-shadow: 0 0 30px rgba(124,58,237,0.3);">0% Failures</span>
+                        <span style="padding: 10px 20px; background: rgba(0,180,216,0.12); border-radius: 24px; font-size: 0.95rem; color: var(--neon-blue); border: 1px solid rgba(0,180,216,0.4); font-weight: 600; box-shadow: 0 0 30px rgba(0,180,216,0.3);">3 Channels</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Form Section -->
+    <section id="contact" class="reveal-section section" style="position: relative; z-index: 2; padding-bottom: 250px;">
+        <div class="container">
+            <div class="grid-2" style="align-items: center;">
+                <div>
+                    <h2 class="text-h1 mb-4">
+                        Start a <span class="text-gradient">Conversation</span>
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 40px; line-height: 1.9;">
+                        Submit a ticket and watch our AI agents spring into action. They'll analyze, categorize, and respond within seconds.
+                    </p>
+                    
+                    <div style="display: grid; gap: 24px;">
+                        <div class="glass-card" style="padding: 32px; display: flex; align-items: center; gap: 24px;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet)); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; box-shadow: 0 0 80px rgba(0,240,200,0.6);">⚡</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 1.2rem;">Instant Analysis</div>
+                                <div style="color: var(--text-secondary); font-size: 1rem; margin-top: 8px;">AI categorizes in &lt;2 seconds</div>
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding: 32px; display: flex; align-items: center; gap: 24px;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--neon-violet), var(--neon-blue)); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; box-shadow: 0 0 80px rgba(124,58,237,0.6);">🔒</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 1.2rem;">Enterprise Security</div>
+                                <div style="color: var(--text-secondary); font-size: 1rem; margin-top: 8px;">SOC 2 compliant, encrypted</div>
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding: 32px; display: flex; align-items: center; gap: 24px;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink)); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; box-shadow: 0 0 80px rgba(0,180,216,0.6);">📊</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 1.2rem;">Full Tracking</div>
+                                <div style="color: var(--text-secondary); font-size: 1rem; margin-top: 8px;">Every interaction logged</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="support-form" class="glass-card" style="padding: 60px;">
+                    <div class="grid-2" style="gap: 24px; margin-bottom: 24px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 12px; color: var(--text-secondary); font-size: 1rem; font-weight: 500;">Name *</label>
+                            <input type="text" id="form-name" class="input-glass hover-trigger" placeholder="John Doe" />
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 12px; color: var(--text-secondary); font-size: 1rem; font-weight: 500;">Email *</label>
+                            <input type="email" id="form-email" class="input-glass hover-trigger" placeholder="john@company.com" />
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: block; margin-bottom: 12px; color: var(--text-secondary); font-size: 1rem; font-weight: 500;">Subject *</label>
+                        <input type="text" id="form-subject" class="input-glass hover-trigger" placeholder="How can we help?" />
+                    </div>
+                    
+                    <div style="margin-bottom: 40px;">
+                        <label style="display: block; margin-bottom: 12px; color: var(--text-secondary); font-size: 1rem; font-weight: 500;">Message *</label>
+                        <textarea id="form-message" class="input-glass hover-trigger" placeholder="Describe your issue in detail..." rows="5" style="resize: vertical;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary hover-trigger" style="width: 100%; padding: 24px; font-size: 1.05rem;">
+                        🚀 Launch Ticket
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="border-top: 2px solid var(--glass-border); padding: 80px 0; position: relative; z-index: 2; background: rgba(2,8,23,0.5);">
+        <div class="container">
+            <div class="grid-3" style="margin-bottom: 60px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                        <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 0 50px rgba(0,240,200,0.6);">🤖</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;"><span class="neon-text" style="color: var(--neon-teal); text-shadow: 0 0 30px rgba(0,240,200,0.8);">Flow</span>Sync</div>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.9; font-size: 1.05rem;">Next-generation AI customer success agents for modern SaaS companies.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 24px; color: var(--text-primary); font-size: 1.1rem;">Product</h4>
+                    <div style="display: grid; gap: 16px; color: var(--text-secondary); font-size: 1rem;">
+                        <a href="#agents" style="color: inherit; text-decoration: none; transition: color 0.3s;" class="hover-trigger">AI Agents</a>
+                        <a href="#requirements" style="color: inherit; text-decoration: none; transition: color 0.3s;" class="hover-trigger">Features</a>
+                        <a href="#contact" style="color: inherit; text-decoration: none; transition: color 0.3s;" class="hover-trigger">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 24px; color: var(--text-primary); font-size: 1.1rem;">Resources</h4>
+                    <div style="display: grid; gap: 16px; color: var(--text-secondary); font-size: 1rem;">
+                        <a href="#" style="color: inherit; text-decoration: none; transition: color 0.3s;" class="hover-trigger">Documentation</a>
+                        <a href="#" style="color: inherit; text-decoration: none; transition: color 0.3s;" class="hover-trigger">API Reference</a>
+                        <a href="#" style="color: inherit; text-decoration: none; transition: color 0.3s;" class="hover-trigger">Status</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px; padding-top: 40px; border-top: 1px solid var(--glass-border);">
+                <p style="color: var(--text-muted); font-size: 0.95rem;">© 2026 FlowSync AI. Built for Hackathon 5.</p>
+                <p style="color: var(--text-muted); font-size: 0.95rem; display: flex; gap: 32px; flex-wrap: wrap;">
+                    <span style="color: var(--neon-teal); text-shadow: 0 0 20px rgba(0,240,200,0.5);">27 Tests Passing</span>
+                    <span style="color: var(--neon-violet); text-shadow: 0 0 20px rgba(124,58,237,0.5);">0% Failure Rate</span>
+                    <span style="color: var(--neon-blue); text-shadow: 0 0 20px rgba(0,180,216,0.5);">3 AI Agents</span>
+                </p>
+            </div>
+            
+            <!-- Built with Love -->
+            <div style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--glass-border);">
+                <p style="color: var(--text-secondary); font-size: 1rem; letter-spacing: 1px;">
+                    Built with <span style="color: var(--neon-pink); font-size: 1.3rem; animation: pulse-glow 2s infinite; display: inline-block; text-shadow: 0 0 30px rgba(236,72,153,0.8);">❤️</span> by <span style="background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; font-size: 1.1rem; text-shadow: 0 0 30px rgba(124,58,237,0.3);">Fatima Nazeer</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================================
+        // CUSTOM CURSOR 3.0
+        // ============================================================================
+        const cursorRing = document.getElementById('cursor-ring');
+        const cursorDot = document.getElementById('cursor-dot');
+        
+        let cursorX = 0, cursorY = 0;
+        let ringX = 0, ringY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            
+            cursorDot.style.left = cursorX + 'px';
+            cursorDot.style.top = cursorY + 'px';
+        });
+        
+        // Smooth ring follow with lerp
+        const animateCursor = () => {
+            ringX += (cursorX - ringX) * 0.12;
+            ringY += (cursorY - ringY) * 0.12;
+            
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        };
+        animateCursor();
+        
+        document.querySelectorAll('.hover-trigger').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+        });
+        
+        document.addEventListener('mousedown', () => cursorRing.classList.add('click'));
+        document.addEventListener('mouseup', () => cursorRing.classList.remove('click'));
+
+        // ============================================================================
+        // SCROLL PROGRESS
+        // ============================================================================
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+            
+            // Nav scroll effect
+            const nav = document.getElementById('navbar');
+            if (scrollTop > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================================
+        // THREE.JS ENHANCED
+        // ============================================================================
+        const initThreeJS = () => {
+            const canvas = document.getElementById('three-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
+            // Multiple wireframe geometries with enhanced colors
+            const geometries = [
+                new THREE.IcosahedronGeometry(2, 1),
+                new THREE.OctahedronGeometry(3, 1),
+                new THREE.TetrahedronGeometry(2.5, 1)
+            ];
+            
+            const meshes = geometries.map((geo, i) => {
+                const mat = new THREE.MeshBasicMaterial({ 
+                    color: i === 0 ? 0x00f0c8 : i === 1 ? 0x7c3aed : 0x00b4d8,
+                    wireframe: true, 
+                    transparent: true, 
+                    opacity: 0.25 + (i * 0.05)
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.x = (i - 1) * 4;
+                scene.add(mesh);
+                return mesh;
+            });
+            
+            // Enhanced particles with more count
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 4000;
+            const posArray = new Float32Array(particlesCount * 3);
+            const colors = new Float32Array(particlesCount * 3);
+            
+            const colorPalette = [
+                new THREE.Color(0x00f0c8),
+                new THREE.Color(0x7c3aed),
+                new THREE.Color(0x00b4d8),
+                new THREE.Color(0xec4899),
+                new THREE.Color(0xf59e0b)
+            ];
+            
+            for(let i = 0; i < particlesCount * 3; i += 3) {
+                posArray[i] = (Math.random() - 0.5) * 35;
+                posArray[i+1] = (Math.random() - 0.5) * 35;
+                posArray[i+2] = (Math.random() - 0.5) * 35;
+                
+                const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+                colors[i] = color.r;
+                colors[i+1] = color.g;
+                colors[i+2] = color.b;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.95,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 12;
+            
+            // Mouse interaction
+            let mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+            
+            const animate = () => {
+                requestAnimationFrame(animate);
+                
+                meshes.forEach((mesh, i) => {
+                    mesh.rotation.x += 0.001 + (i * 0.0005);
+                    mesh.rotation.y += 0.002 + (i * 0.0005);
+                });
+                
+                particlesMesh.rotation.y -= 0.0003;
+                particlesMesh.rotation.x += 0.0001;
+                
+                // Parallax effect
+                camera.position.x += (mouseX * 4 - camera.position.x) * 0.02;
+                camera.position.y += (mouseY * 4 - camera.position.y) * 0.02;
+                camera.lookAt(scene.position);
+                
+                renderer.render(scene, camera);
+            };
+            animate();
+            
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // ============================================================================
+        // SCROLL REVEAL
+        // ============================================================================
+        const initScrollReveal = () => {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                },
+                { threshold: 0.1, rootMargin: '-100px' }
+            );
+            
+            document.querySelectorAll('.reveal-section').forEach(section => {
+                observer.observe(section);
+            });
+        };
+
+        // ============================================================================
+        // PARTICLE BURST 3.0
+        // ============================================================================
+        const createParticleBurst = (x, y) => {
+            const burst = document.createElement('div');
+            burst.className = 'particle-burst';
+            burst.style.left = x + 'px';
+            burst.style.top = y + 'px';
+            
+            const colors = ['#00f0c8', '#7c3aed', '#00b4d8', '#ec4899', '#f59e0b', '#10b981'];
+            
+            for (let i = 0; i < 70; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 70;
+                const distance = 200 + Math.random() * 200;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                
+                burst.appendChild(particle);
+            }
+            
+            document.body.appendChild(burst);
+            
+            setTimeout(() => burst.remove(), 1500);
+        };
+
+        document.addEventListener('click', (e) => {
+            createParticleBurst(e.clientX, e.clientY);
+        });
+
+        // ============================================================================
+        // FEATURES LIST
+        // ============================================================================
+        const initFeaturesList = () => {
+            const features = [
+                'Multi-channel Support (Email, WhatsApp, Web)',
+                'Conversation Memory & Context',
+                'Sentiment Analysis',
+                'Auto-Escalation Rules',
+                'Knowledge Base Search',
+                '5 MCP Tools',
+                'PostgreSQL Database (9 tables)',
+                'Kafka Message Queue (4 topics)',
+                'FastAPI Server',
+                'Docker Compose',
+                'Kubernetes Manifests (13 files)',
+                'Channel Handlers (3)',
+                'Test Suite (27 passing tests)',
+                'Load Testing (Locust)',
+                'Skills Manifest',
+                'Discovery Log',
+                'Transition Checklist',
+                'Beautiful 3D UI Dashboard'
+            ];
+            
+            const list = document.getElementById('features-list');
+            features.forEach((feature, i) => {
+                const item = document.createElement('div');
+                item.style.cssText = `display: flex; align-items: center; gap: 20px; padding: 22px 26px; background: rgba(0,240,200,0.06); border-radius: 20px; border: 1px solid rgba(0,240,200,0.25); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;`;
+                item.onmouseenter = () => {
+                    item.style.background = 'rgba(0,240,200,0.15)';
+                    item.style.borderColor = 'var(--neon-teal)';
+                    item.style.transform = 'translateX(20px)';
+                    item.style.boxShadow = '0 0 60px rgba(0,240,200,0.4)';
+                };
+                item.onmouseleave = () => {
+                    item.style.background = 'rgba(0,240,200,0.06)';
+                    item.style.borderColor = 'rgba(0,240,200,0.25)';
+                    item.style.transform = 'translateX(0)';
+                    item.style.boxShadow = 'none';
+                };
+                item.innerHTML = `
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; flex-shrink: 0; box-shadow: 0 0 40px rgba(0,240,200,0.6);">✓</div>
+                    <span style="color: var(--text-primary); font-size: 1.05rem; font-weight: 500;">${feature}</span>
+                `;
+                list.appendChild(item);
+            });
+        };
+
+        // ============================================================================
+        // SUPPORT FORM
+        // ============================================================================
+        const initSupportForm = () => {
+            console.log('Initializing support form...');
+            const form = document.getElementById('support-form');
+            
+            if (!form) {
+                console.error('Support form not found!');
+                return;
+            }
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                console.log('Form submitted!');
+
+                const name = document.getElementById('form-name').value.trim();
+                const email = document.getElementById('form-email').value.trim();
+                const subject = document.getElementById('form-subject').value.trim();
+                const message = document.getElementById('form-message').value.trim();
+
+                let valid = true;
+                if (!name) { document.getElementById('form-name').classList.add('error'); valid = false; }
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('form-email').classList.add('error'); valid = false; }
+                if (!subject) { document.getElementById('form-subject').classList.add('error'); valid = false; }
+                if (!message || message.length < 10) { document.getElementById('form-message').classList.add('error'); valid = false; }
+
+                if (!valid) {
+                    console.log('Form validation failed');
+                    return;
+                }
+
+                console.log('Form valid, submitting...');
+                const btn = form.querySelector('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '🚀 Launching...';
+                btn.disabled = true;
+
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                const ticketId = 'TKT-' + Date.now().toString(36).toUpperCase();
+                console.log('Ticket created:', ticketId);
+
+                form.innerHTML = `
+                    <div style="text-align: center; padding: 70px 50px; position: relative;">
+                        <div id="confetti-container"></div>
+                        <div style="font-size: 7rem; margin-bottom: 36px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 60px rgba(0,240,200,0.6));">🤖</div>
+                        <h3 class="text-h2 text-glow" style="margin-bottom: 24px; color: var(--neon-teal); font-size: 2.8rem;">AI Agent Activated!</h3>
+                        <p class="text-mono" style="color: var(--text-secondary); margin-bottom: 44px; font-size: 1.25rem; line-height: 1.9;">
+                            Ticket ID: <span class="neon-text" style="font-size: 1.6rem; color: var(--neon-violet); text-shadow: 0 0 40px rgba(124,58,237,0.9);">${ticketId}</span>
+                        </p>
+                        <p style="color: var(--text-secondary); margin-bottom: 44px; line-height: 1.9; font-size: 1.15rem;">Our AI agents are analyzing your request. Expect a response within minutes.</p>
+                        <button class="btn-primary" style="padding: 24px 48px; font-size: 1.1rem;" onclick="location.reload()">🚀 Another Ticket</button>
+                    </div>
+                `;
+
+                // Ultra confetti
+                const colors = ['#00f0c8', '#7c3aed', '#00b4d8', '#ec4899', '#f59e0b', '#10b981'];
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.cssText = `
+                        left: ${Math.random() * 100}%; 
+                        background: ${colors[Math.floor(Math.random() * colors.length)]}; 
+                        animation-delay: ${Math.random() * 1.2}s;
+                        width: ${12 + Math.random() * 12}px;
+                        height: ${12 + Math.random() * 12}px;
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '4px'};
+                        box-shadow: 0 0 30px ${colors[Math.floor(Math.random() * colors.length)]};
+                    `;
+                    document.getElementById('confetti-container').appendChild(confetti);
+                }
+                
+                console.log('Confetti launched!');
+            });
+            
+            console.log('Support form initialized!');
+        };
+
+        // ============================================================================
+        // LOADING SCREEN
+        // ============================================================================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 3500);
+        });
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            initScrollReveal();
+            initFeaturesList();
+            initSupportForm();
+        });
+    </script>
+</body>
+</html>
