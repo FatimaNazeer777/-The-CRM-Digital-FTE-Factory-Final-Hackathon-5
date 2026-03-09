@@ -1,0 +1,41 @@
+# FlowSync Customer Success FTE - ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flowsync-fte-config
+  namespace: flowsync-fte
+data:
+  # API Configuration
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  API_DEBUG: "false"
+  
+  # Database Configuration
+  DATABASE_URL: "postgresql://fte_user:changeme@flowsync-postgres:5432/fte_db"
+  POSTGRES_HOST: "flowsync-postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "fte_db"
+  POSTGRES_USER: "fte_user"
+  
+  # Kafka Configuration
+  KAFKA_BROKER: "flowsync-kafka:9092"
+  KAFKA_TOPIC_TICKETS: "tickets"
+  KAFKA_TOPIC_RESPONSES: "responses"
+  KAFKA_TOPIC_ANALYTICS: "analytics"
+  KAFKA_TOPIC_ESCALATIONS: "escalations"
+  
+  # Feature Flags
+  ENABLE_AI_RESPONSES: "true"
+  ENABLE_SENTIMENT_ANALYSIS: "true"
+  ENABLE_AUTO_ESCALATION: "true"
+  ENABLE_KAFKA: "true"
+  ENABLE_DATABASE: "true"
+  
+  # Support Configuration
+  SUPPORT_HOURS_START: "9"
+  SUPPORT_HOURS_END: "18"
+  SUPPORT_TIMEZONE: "America/New_York"
+  ESCALATION_THRESHOLD_MINUTES: "30"
+  
+  # Logging
+  LOG_LEVEL: "INFO"

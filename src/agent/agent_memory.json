@@ -1,0 +1,366 @@
+{
+  "tickets": [
+    {
+      "ticket_id": "TKT-20260307193033",
+      "channel": "webform",
+      "customer_email": "test@example.com",
+      "customer_name": "Test User",
+      "subject": "Test Ticket",
+      "message": "This is a test message from the API test script.",
+      "status": "responded",
+      "created_at": "2026-03-07T19:30:33.669217",
+      "responses": [
+        {
+          "response": "Hello,\n\nThank you for contacting FlowSync.\n\nTicket Reference: Test Ticket\n\nMessage: This is a test message from the API test script.\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-07T19:30:33.670299"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260308193921",
+      "channel": "webform",
+      "customer_email": "fatimanazeer488@gmail.com",
+      "customer_name": "fatima",
+      "subject": "i want to solve a query",
+      "message": "solve my issue",
+      "status": "responded",
+      "created_at": "2026-03-08T19:39:21.834998",
+      "responses": [
+        {
+          "response": "Hello,\n\nThank you for contacting FlowSync.\n\nTicket Reference: i want to solve a query\n\nMessage: solve my issue\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-08T19:39:21.840042"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260308201232",
+      "channel": "whatsapp",
+      "customer_email": "+923001234567",
+      "customer_name": "923001234567",
+      "subject": "WhatsApp Message",
+      "message": "I need help with my order",
+      "status": "responded",
+      "created_at": "2026-03-08T20:12:32.612155",
+      "responses": [
+        {
+          "response": "Hi! Thanks for reaching out about 'WhatsApp Message'. We've received your message and will help you shortly! \ud83d\ude80",
+          "timestamp": "2026-03-08T20:12:32.616043"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260308201235",
+      "channel": "gmail",
+      "customer_email": "customer@example.com",
+      "customer_name": "customer",
+      "subject": "Password Reset",
+      "message": "I forgot my password",
+      "status": "responded",
+      "created_at": "2026-03-08T20:12:35.904616",
+      "responses": [
+        {
+          "response": "Dear Reset,\n\nThank you for contacting FlowSync Support.\n\nRegarding: Password Reset\n\nI forgot my password\n\nOur AI agent is analyzing your request and will provide a detailed response shortly.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-08T20:12:35.906430"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260308201853",
+      "channel": "whatsapp",
+      "customer_email": "+923001234567",
+      "customer_name": "923001234567",
+      "subject": "WhatsApp Message",
+      "message": "I need help with my order",
+      "status": "responded",
+      "created_at": "2026-03-08T20:18:53.157712",
+      "responses": [
+        {
+          "response": "Hi! Thanks for reaching out about 'WhatsApp Message'. We've received your message and will help you shortly! \ud83d\ude80",
+          "timestamp": "2026-03-08T20:18:53.158649"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260308202514",
+      "channel": "whatsapp",
+      "customer_email": "+923001234567",
+      "customer_name": "923001234567",
+      "subject": "WhatsApp Message",
+      "message": "Help needed",
+      "status": "responded",
+      "created_at": "2026-03-08T20:25:14.767446",
+      "responses": [
+        {
+          "response": "Hi! Thanks for reaching out about 'WhatsApp Message'. We've received your message and will help you shortly! \ud83d\ude80",
+          "timestamp": "2026-03-08T20:25:14.770768"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309234557",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "John",
+      "subject": "Help",
+      "message": "Need help",
+      "status": "open",
+      "created_at": "2026-03-09T23:45:57.924705",
+      "responses": []
+    },
+    {
+      "ticket_id": "TKT-20260309234616",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "John",
+      "subject": "Help Needed",
+      "message": "I need help with my account",
+      "status": "responded",
+      "created_at": "2026-03-09T23:46:16.465581",
+      "responses": [
+        {
+          "response": "Hello,\n\nThank you for contacting FlowSync.\n\nWe've received your request regarding: Help Needed\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-09T23:46:19.213377",
+          "sentiment": {
+            "sentiment": "neutral",
+            "confidence": 0.5,
+            "urgency_level": 0,
+            "keywords": [],
+            "requires_escalation": false,
+            "scores": {
+              "urgent": 0,
+              "negative": 0,
+              "positive": 0,
+              "escalation": 0
+            },
+            "analyzed_at": "2026-03-09T23:46:16.467749"
+          }
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309234709",
+      "channel": "gmail",
+      "customer_email": "customer@example.com",
+      "customer_name": "customer",
+      "subject": "Password Reset",
+      "message": "I forgot my password",
+      "status": "responded",
+      "created_at": "2026-03-09T23:47:09.923290",
+      "responses": [
+        {
+          "response": "Dear Customer,\n\nThank you for contacting FlowSync Support regarding: Password Reset\n\nWe have received your message and our team will respond within 24 hours.\n\nReference: Password Reset\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-09T23:47:12.909385",
+          "sentiment": {
+            "sentiment": "neutral",
+            "confidence": 0.5,
+            "urgency_level": 0,
+            "keywords": [],
+            "requires_escalation": false,
+            "scores": {
+              "urgent": 0,
+              "negative": 0,
+              "positive": 0,
+              "escalation": 0
+            },
+            "analyzed_at": "2026-03-09T23:47:09.925241"
+          }
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309234740",
+      "channel": "whatsapp",
+      "customer_email": "+923001234567",
+      "customer_name": "923001234567",
+      "subject": "WhatsApp Message",
+      "message": "I need help with my order",
+      "status": "responded",
+      "created_at": "2026-03-09T23:47:40.829547",
+      "responses": [
+        {
+          "response": "Hi! Thanks for reaching out about 'WhatsApp Message'. We've received your message and will help you shortly! \ud83d\ude80",
+          "timestamp": "2026-03-09T23:47:45.347843",
+          "sentiment": {
+            "sentiment": "neutral",
+            "confidence": 0.5,
+            "urgency_level": 0,
+            "keywords": [],
+            "requires_escalation": false,
+            "scores": {
+              "urgent": 0,
+              "negative": 0,
+              "positive": 0,
+              "escalation": 0
+            },
+            "analyzed_at": "2026-03-09T23:47:40.832716"
+          }
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309235115",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "John",
+      "subject": "Help",
+      "message": "I need help with my account",
+      "status": "responded",
+      "created_at": "2026-03-09T23:51:15.522297",
+      "responses": [
+        {
+          "response": "Hello,\n\nThank you for contacting FlowSync.\n\nWe've received your request regarding: Help\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-09T23:51:18.066770",
+          "sentiment": {
+            "sentiment": "neutral",
+            "confidence": 0.5,
+            "urgency_level": 0,
+            "keywords": [],
+            "requires_escalation": false,
+            "scores": {
+              "urgent": 0,
+              "negative": 0,
+              "positive": 0,
+              "escalation": 0
+            },
+            "analyzed_at": "2026-03-09T23:51:15.524594"
+          }
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309235324",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "Test",
+      "subject": "Help",
+      "message": "Need help",
+      "status": "open",
+      "created_at": "2026-03-09T23:53:24.739258",
+      "responses": []
+    },
+    {
+      "ticket_id": "TKT-20260309235325",
+      "channel": "gmail",
+      "customer_email": "test@example.com",
+      "customer_name": "test",
+      "subject": "Test",
+      "message": "Message",
+      "status": "responded",
+      "created_at": "2026-03-09T23:53:25.901031",
+      "responses": [
+        {
+          "response": "Dear test,\n\nThank you for contacting FlowSync Support.\n\nRegarding: Test\n\nWe have received your message: \"Message...\"\n\nOur AI agent is analyzing your request and will provide a detailed response shortly.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-09T23:53:25.904334",
+          "sentiment": null
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309235655",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "Test",
+      "subject": "Help",
+      "message": "Need help",
+      "status": "open",
+      "created_at": "2026-03-09T23:56:55.246968",
+      "responses": []
+    },
+    {
+      "ticket_id": "TKT-20260309235656",
+      "channel": "gmail",
+      "customer_email": "test@example.com",
+      "customer_name": "test",
+      "subject": "Test",
+      "message": "Message",
+      "status": "responded",
+      "created_at": "2026-03-09T23:56:56.069731",
+      "responses": [
+        {
+          "response": "Dear test,\n\nThank you for contacting FlowSync Support.\n\nRegarding: Test\n\nWe have received your message: \"Message...\"\n\nOur AI agent is analyzing your request and will provide a detailed response shortly.\n\nBest regards,\nFlowSync Support Team",
+          "timestamp": "2026-03-09T23:56:56.073000",
+          "sentiment": null
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260309235708",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "John",
+      "subject": "Urgent Help",
+      "message": "This is URGENT! I need help NOW!",
+      "status": "responded",
+      "created_at": "2026-03-09T23:57:08.172768",
+      "responses": [
+        {
+          "response": "Hello John,\n\nThank you for contacting FlowSync.\n\nTicket Reference: Urgent Help\n\nMessage: This is URGENT! I need help NOW!\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-09T23:57:08.176489",
+          "sentiment": null
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260310000406",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "John",
+      "subject": "Urgent",
+      "message": "URGENT! Need help!",
+      "status": "responded",
+      "created_at": "2026-03-10T00:04:06.303768",
+      "responses": [
+        {
+          "response": "Hello,\n\nThank you for contacting FlowSync.\n\nWe've received your request regarding: Urgent\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-10T00:04:10.404229",
+          "sentiment": {
+            "sentiment": "neutral",
+            "confidence": 0.95,
+            "urgency_level": 2,
+            "keywords": [
+              "urgent"
+            ],
+            "requires_escalation": false,
+            "scores": {
+              "urgent": 1,
+              "negative": 0,
+              "positive": 0,
+              "escalation": 0
+            },
+            "analyzed_at": "2026-03-10T00:04:06.307035"
+          }
+        }
+      ]
+    },
+    {
+      "ticket_id": "TKT-20260310001302",
+      "channel": "webform",
+      "customer_email": "test@test.com",
+      "customer_name": "John",
+      "subject": "Help",
+      "message": "I need help",
+      "status": "responded",
+      "created_at": "2026-03-10T00:13:02.503753",
+      "responses": [
+        {
+          "response": "Hello,\n\nThank you for contacting FlowSync.\n\nWe've received your request regarding: Help\n\nOur team will respond within 24 hours.\n\nBest regards,\nFlowSync Support",
+          "timestamp": "2026-03-10T00:13:08.520174",
+          "sentiment": {
+            "sentiment": "neutral",
+            "confidence": 0.5,
+            "urgency_level": 0,
+            "keywords": [],
+            "requires_escalation": false,
+            "scores": {
+              "urgent": 0,
+              "negative": 0,
+              "positive": 0,
+              "escalation": 0
+            },
+            "analyzed_at": "2026-03-10T00:13:02.507494"
+          }
+        }
+      ]
+    }
+  ]
+}

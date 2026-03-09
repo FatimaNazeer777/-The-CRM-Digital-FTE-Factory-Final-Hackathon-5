@@ -1,0 +1,68 @@
+# FlowSync Customer Success FTE - Zookeeper Deployment
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: flowsync-zookeeper
+  namespace: flowsync-fte
+spec:
+  serviceName: flowsync-zookeeper
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flowsync-zookeeper
+  template:
+    metadata:
+      labels:
+        app: flowsync-zookeeper
+    spec:
+      containers:
+        - name: zookeeper
+          image: confluentinc/cp-zookeeper:7.5.0
+          ports:
+            - containerPort: 2181
+              name: zookeeper
+          env:
+            - name: ZOOKEEPER_CLIENT_PORT
+              value: "2181"
+            - name: ZOOKEEPER_TICK_TIME
+              value: "2000"
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          volumeMounts:
+            - name: zookeeper-data
+              mountPath: /var/lib/zookeeper/data
+      volumes:
+        - name: zookeeper-data
+          persistentVolumeClaim:
+            claimName: flowsync-zookeeper-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flowsync-zookeeper-pvc
+  namespace: flowsync-fte
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flowsync-zookeeper
+  namespace: flowsync-fte
+spec:
+  selector:
+    app: flowsync-zookeeper
+  ports:
+    - port: 2181
+      targetPort: 2181
+      name: zookeeper
+  clusterIP: None

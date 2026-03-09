@@ -1,7 +1,49 @@
-.env 
-credentials.json 
-token.json 
-INTEGRATION_COMPLETE.md 
-__pycache__/ 
-*.pyc 
-venv/ 
+# Environment
+.env
+credentials.json
+token.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+
+# Test Coverage
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Temporary
+INTEGRATION_COMPLETE.md
+tmp/
+temp/
+TEST_REPORT.md
+FINAL_TEST_REPORT.md

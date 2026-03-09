@@ -1,0 +1,71 @@
+# FlowSync Customer Success FTE - Monitoring (Prometheus ServiceMonitor & Grafana Dashboard)
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: flowsync-fte-monitor
+  namespace: flowsync-fte
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: flowsync-fte-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flowsync-fte-grafana-dashboard
+  namespace: flowsync-fte
+data:
+  flowsync-dashboard.json: |
+    {
+      "dashboard": {
+        "title": "FlowSync FTE Dashboard",
+        "panels": [
+          {
+            "title": "Request Rate",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(http_requests_total[5m])",
+                "legendFormat": "{{method}} {{path}}"
+              }
+            ]
+          },
+          {
+            "title": "Error Rate",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(http_requests_total{status=~\"5..\"}[5m])",
+                "legendFormat": "5xx errors"
+              }
+            ]
+          },
+          {
+            "title": "Response Time (p95)",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))",
+                "legendFormat": "p95 latency"
+              }
+            ]
+          },
+          {
+            "title": "Tickets by Channel",
+            "type": "piechart",
+            "targets": [
+              {
+                "expr": "sum by (channel) (tickets_total)",
+                "legendFormat": "{{channel}}"
+              }
+            ]
+          }
+        ]
+      }
+    }

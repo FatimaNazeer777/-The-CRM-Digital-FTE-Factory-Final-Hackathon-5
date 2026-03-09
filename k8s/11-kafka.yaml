@@ -1,0 +1,76 @@
+# FlowSync Customer Success FTE - Kafka Deployment
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: flowsync-kafka
+  namespace: flowsync-fte
+spec:
+  serviceName: flowsync-kafka
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flowsync-kafka
+  template:
+    metadata:
+      labels:
+        app: flowsync-kafka
+    spec:
+      containers:
+        - name: kafka
+          image: confluentinc/cp-kafka:7.5.0
+          ports:
+            - containerPort: 9092
+              name: kafka
+          env:
+            - name: KAFKA_BROKER_ID
+              value: "1"
+            - name: KAFKA_ZOOKEEPER_CONNECT
+              value: "flowsync-zookeeper:2181"
+            - name: KAFKA_ADVERTISED_LISTENERS
+              value: "PLAINTEXT://flowsync-kafka:9092"
+            - name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+              value: "PLAINTEXT:PLAINTEXT"
+            - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+              value: "1"
+            - name: KAFKA_AUTO_CREATE_TOPICS_ENABLE
+              value: "true"
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+          volumeMounts:
+            - name: kafka-data
+              mountPath: /var/lib/kafka/data
+      volumes:
+        - name: kafka-data
+          persistentVolumeClaim:
+            claimName: flowsync-kafka-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flowsync-kafka-pvc
+  namespace: flowsync-fte
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flowsync-kafka
+  namespace: flowsync-fte
+spec:
+  selector:
+    app: flowsync-kafka
+  ports:
+    - port: 9092
+      targetPort: 9092
+      name: kafka
+  clusterIP: None

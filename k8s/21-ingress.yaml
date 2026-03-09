@@ -1,0 +1,27 @@
+# FlowSync Customer Success FTE - Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: flowsync-fte-ingress
+  namespace: flowsync-fte
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.flowsync.io
+      secretName: flowsync-fte-tls
+  rules:
+    - host: api.flowsync.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: flowsync-fte-api
+                port:
+                  number: 80

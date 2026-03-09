@@ -1,0 +1,100 @@
+================================================================================
+  FlowSync FTE - Setup Commands (After Cloning)
+================================================================================
+
+QUICK SETUP - 4 COMMANDS:
+
+  1. setup.bat
+  2. notepad .env
+  3. start.bat
+  4. start index.html
+
+================================================================================
+
+DETAILED STEPS:
+
+Step 1: Install Dependencies
+  Command: setup.bat
+  
+  What it does:
+  - Creates virtual environment (venv)
+  - Installs all Python dependencies
+  - Copies .env.example to .env
+
+Step 2: Add API Key
+  Command: notepad .env
+  
+  What to add:
+  GEMINI_API_KEY=your_api_key_here
+  
+  Get key from:
+  https://makersuite.google.com/app/apikey
+
+Step 3: Start API Server
+  Command: start.bat
+  
+  What it does:
+  - Activates virtual environment
+  - Starts FastAPI on port 8000
+  
+  API available at:
+  - http://localhost:8000
+  - http://localhost:8000/docs
+  - http://localhost:8000/health
+
+Step 4: Open UI
+  Command: start index.html
+  
+  What it does:
+  - Opens the web UI in your browser
+
+================================================================================
+
+ONE-CLICK SETUP:
+
+  Double-click: RUN.bat
+  
+  This will:
+  1. Install all dependencies
+  2. Open .env for editing
+  3. Start the API server
+  4. Open UI in browser
+
+================================================================================
+
+OPTIONAL COMMANDS:
+
+Run Tests:
+  test.bat
+
+Start Database (requires Docker):
+  db-start.bat
+
+Stop Database:
+  db-stop.bat
+
+Run Migrations:
+  python migrations\run_migrations.py
+
+================================================================================
+
+TROUBLESHOOTING:
+
+"Python not found"
+  Install Python 3.11+ from python.org
+
+"Port 8000 in use"
+  Close other apps using port 8000
+  Or edit start.bat to use different port
+
+".env file not found"
+  Run setup.bat first
+
+================================================================================
+
+SUPPORT:
+
+Documentation: docs/
+API Docs: http://localhost:8000/docs
+
+================================================================================

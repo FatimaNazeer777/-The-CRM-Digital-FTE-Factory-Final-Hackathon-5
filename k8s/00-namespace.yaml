@@ -1,0 +1,8 @@
+# FlowSync Customer Success FTE - Kubernetes Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: flowsync-fte
+  labels:
+    name: flowsync-fte
+    app.kubernetes.io/name: flowsync-fte
