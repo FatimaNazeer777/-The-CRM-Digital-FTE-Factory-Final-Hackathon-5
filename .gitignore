@@ -1,7 +1,41 @@
-# Environment
+# Environment & Secrets
 .env
+.env.*
+!.env.example
+*.env
+.env.local
+.env.production
+.env.development
 credentials.json
 token.json
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+secrets/
+config/secrets/
+secret/
+config/secret/
+
+# Bat files (may contain hardcoded paths/secrets)
+start.bat
+setup.bat
+run.bat
+test.bat
+build.bat
+deploy.bat
+
+# API Keys & Config Files
+api_key.txt
+apikey.txt
+api-key.txt
+config.local.json
+config.local.yaml
+config.local.yml
+settings.local.json
+settings.local.yaml
 
 # Python
 __pycache__/
